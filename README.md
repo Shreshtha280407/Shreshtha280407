@@ -8,12 +8,10 @@
 
 <p><img src="./assets/on-repeat.svg" width="100%" alt="Current focus playlist with animated equalizers: multimodal retrieval and evidence systems; trustworthy, auditable AI agents; useful developer tools and human-centered products." /></p>
 
-<p><img src="./assets/collection.svg" width="100%" alt="Featured builds: OmniTrace connects multimodal evidence for retrieval; TrustChain records verifiable on-chain agent receipts; Calm Mate supports studying with AI; BITS CLI explores Linux systems, C and shell automation." /></p>
+<p><img src="./assets/collection.svg" width="100%" alt="The collection: TraceX, PARAKH, MeshDrop and TrustChain." /></p>
 
-<p><a href="https://github.com/Shreshtha280407/OmniTrace">OmniTrace</a> &middot; <a href="https://github.com/Shreshtha280407?tab=repositories">all repositories</a></p>
-<!-- TrustChain: add a confirmed project URL here. -->
-<!-- Calm Mate: add a confirmed project URL here. -->
-<!-- BITS CLI: add a confirmed project URL here. -->
+<p align="center"><a href="https://github.com/Shreshtha280407/TraceX">TraceX</a> &middot; <a href="https://github.com/Shreshtha280407/PARAKH">PARAKH</a> (<a href="https://parakh-dashboard-five.vercel.app">live dashboard</a>) &middot; <a href="https://github.com/Shreshtha280407/MeshDrop">MeshDrop</a> &middot; TrustChain</p>
+<!-- TrustChain: add a confirmed repository URL here. -->
 
 <p><img src="./assets/wardrobe.svg" width="100%" alt="Stack wardrobe. AI/data: Python, LangGraph, RAG, MongoDB. Backend: FastAPI, Firebase, Solidity. Frontend: React, Next.js, TypeScript, JavaScript. Systems: C, Linux, Shell, Docker, Git." /></p>
 
