@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/snake.yml
-      - assets/activity.svg
+      - assets/profile.svg
       - assets/OFL.txt
 
 permissions:
@@ -25,8 +25,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Check out the window template
+      - name: Check out the merged profile
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Generate real contribution grids
         uses: Platane/snk/svg-only@v3
@@ -37,45 +39,56 @@ jobs:
             dist/raw-light.svg?color_snake=%235B4BDB&color_dots=%23F1D9E9,%23FFD6EC,%23F9A8D4,%23FF78B9,%23FF4FA3
             dist/raw-dark.svg?palette=github-dark&color_snake=%23FF4FA3&color_dots=%23292252,%234A3B70,%23745A9E,%23B17ACC,%23FFD6EC
 
-      - name: Frame SVGs and respect reduced motion
+      - name: Refresh the snake inside the single profile SVG
         shell: python
         run: |
           from pathlib import Path
+          import re
           import shutil
           import xml.etree.ElementTree as ET
 
           ns = "http://www.w3.org/2000/svg"
           ET.register_namespace("", ns)
           ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
-          template = Path("assets/activity.svg").read_text()
+          template = Path("assets/profile.svg").read_text()
           for theme in ("light", "dark"):
-              window = ET.fromstring(template)
+              profile = ET.fromstring(template)
               snake = ET.parse(f"dist/raw-{theme}.svg").getroot()
               snake.set("x", "50")
               snake.set("y", "108")
               snake.set("width", "700")
               snake.set("height", "146")
               snake.set("preserveAspectRatio", "xMidYMid meet")
+              css = []
+              for element in list(snake):
+                  if element.tag == f"{{{ns}}}style":
+                      css.append((element.text or "").replace(":root{", "#snake-slot{"))
+                      snake.remove(element)
               ET.SubElement(snake, f"{{{ns}}}title").text = (
                   "Shreshtha280407's GitHub contribution snake"
               )
-              slot = window.find(f".//{{{ns}}}g[@id='snake-slot']")
+              slot = profile.find(f".//{{{ns}}}g[@id='snake-slot']")
               slot.clear()
               slot.set("id", "snake-slot")
               slot.append(snake)
+              style = profile.find(f"{{{ns}}}style")
+              rules = "/* snake:start */\n" + "\n".join(css) + "\n/* snake:end */"
+              style.text, count = re.subn(
+                  r"/\* snake:start \*/.*?/\* snake:end \*/",
+                  lambda match: rules,
+                  style.text,
+                  flags=re.S,
+              )
+              assert count == 1, "Missing the live snake CSS markers"
               if theme == "dark":
-                  window.find(f".//{{{ns}}}rect[@id='snake-panel']").set(
+                  profile.find(f".//{{{ns}}}rect[@id='snake-panel']").set(
                       "fill", "#1B1740"
                   )
-              # Keep the actual contribution cells visible and static.
-              ET.SubElement(window, f"{{{ns}}}style").text = (
-                  "@media(prefers-reduced-motion:reduce){"
-                  "*{animation:none!important;transition:none!important}"
-                  ".s{display:none!important}}"
-              )
               suffix = "-dark" if theme == "dark" else ""
               output = Path(f"dist/github-contribution-grid-snake{suffix}.svg")
-              ET.ElementTree(window).write(output, encoding="unicode")
+              ET.ElementTree(profile).write(output, encoding="unicode")
+              if theme == "light":
+                  Path("assets/profile.svg").write_text(output.read_text() + "\n")
               Path(f"dist/raw-{theme}.svg").unlink()
           shutil.copyfile("assets/OFL.txt", "dist/OFL.txt")
 
@@ -88,3 +101,30 @@ jobs:
           commit_message: "Update contribution snake"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Refresh the README's local profile image
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = 'assets/profile.svg';
+            const data = fs.readFileSync(path);
+            const { data: previous } = await github.rest.repos.getContent({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path,
+              ref: 'main'
+            });
+            if (Buffer.from(previous.content, 'base64').equals(data)) {
+              core.info('The profile image is already current.');
+              return;
+            }
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path,
+              branch: 'main',
+              sha: previous.sha,
+              message: 'Update contribution snake in merged profile',
+              content: data.toString('base64')
+            });

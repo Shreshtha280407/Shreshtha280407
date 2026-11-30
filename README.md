@@ -1,30 +1,3 @@
-<div align="center">
-
-<!-- Self-contained SVG images: no scripts, external CSS or fonts. -->
-<!-- Intro animation cached from readme-typing-svg.demolab.com. -->
-<!-- Achievement counts are a supplied snapshot; the snake refreshes daily. -->
-
-<p><img src="./assets/hero.svg" width="100%" alt="Shreshtha — software engineer, system builder and AI-native developer. Mission: build systems that feel alive, observable, and intentional. 28 public repos; Pull Shark x2, Pair Extraordinaire, Quickdraw. Open to ideas, actively shipping." /></p>
-
-<p><img src="./assets/on-repeat.svg" width="100%" alt="Current focus playlist with animated equalizers: multimodal retrieval and evidence systems; trustworthy, auditable AI agents; useful developer tools and human-centered products." /></p>
-
-<p><img src="./assets/collection.svg" width="100%" alt="The collection: TraceX, PARAKH, MeshDrop and TrustChain." /></p>
-
+<p align="center"><img src="assets/profile.svg" alt="Shreshtha’s retro-pixel profile on one continuous pink dotted background: about_me.exe with her software engineering role, mission, achievements and interests; on_repeat.mp3 with three focus areas and animated equalizers; the_collection/ featuring TraceX, PARAKH, MeshDrop and TrustChain with taglines, descriptions and technology stacks; wardrobe.exe with AI/data, backend, frontend and systems tools; live GitHub contribution snake; and the say_hi.sh footer with an animated taskbar. Blinking cursor, pulsing status dots and scrolling text stop for reduced motion." width="100%"></p>
 <p align="center"><a href="https://github.com/Shreshtha280407/TraceX">TraceX</a> &middot; <a href="https://github.com/Shreshtha280407/PARAKH">PARAKH</a> (<a href="https://parakh-dashboard-five.vercel.app">live dashboard</a>) &middot; <a href="https://github.com/Shreshtha280407/MeshDrop">MeshDrop</a> &middot; TrustChain</p>
 <!-- TrustChain: add a confirmed repository URL here. -->
-
-<p><img src="./assets/wardrobe.svg" width="100%" alt="Stack wardrobe. AI/data: Python, LangGraph, RAG, MongoDB. Backend: FastAPI, Firebase, Solidity. Frontend: React, Next.js, TypeScript, JavaScript. Systems: C, Linux, Shell, Docker, Git." /></p>
-
-<!-- Run the snake workflow once to create these files on the output branch. -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Shreshtha280407/Shreshtha280407/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Shreshtha280407/Shreshtha280407/output/github-contribution-grid-snake.svg" />
-  <img src="https://raw.githubusercontent.com/Shreshtha280407/Shreshtha280407/output/github-contribution-grid-snake.svg" width="100%" alt="Live activity window: a snake consumes Shreshtha280407's real GitHub contribution grid. Refreshed daily; animation stops when reduced motion is requested." />
-</picture>
-
-<p><img src="./assets/footer.svg" width="100%" alt="Animated taskbar: keep building * keep shipping * stay stylish." /></p>
-
-<!-- Portfolio: add your URL here. -->
-<!-- Contact: add your preferred contact link here. -->
-
-</div>
