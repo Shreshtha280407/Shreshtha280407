@@ -1,32 +1,90 @@
-name: Generate contribution animation
+name: Generate contribution snake
 
 on:
   schedule:
-    - cron: "17 */12 * * *"
+    - cron: "17 3 * * *" # Daily at 03:17 UTC / 08:47 IST.
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - .github/workflows/snake.yml
+      - assets/activity.svg
+      - assets/OFL.txt
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
 
 jobs:
-  build:
+  generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
-      - name: Generate contribution snakes
+      - name: Check out the window template
+        uses: actions/checkout@v4
+
+      - name: Generate real contribution grids
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: Shreshtha280407
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=%2306b6d4
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%2322d3ee&color_dots=%23050a14,%230c3446,%230e7490,%2306b6d4,%2367e8f9
+            dist/raw-light.svg?color_snake=%235B4BDB&color_dots=%23F1D9E9,%23FFD6EC,%23F9A8D4,%23FF78B9,%23FF4FA3
+            dist/raw-dark.svg?palette=github-dark&color_snake=%23FF4FA3&color_dots=%23292252,%234A3B70,%23745A9E,%23B17ACC,%23FFD6EC
 
-      - name: Publish animation to output branch
+      - name: Frame SVGs and respect reduced motion
+        shell: python
+        run: |
+          from pathlib import Path
+          import shutil
+          import xml.etree.ElementTree as ET
+
+          ns = "http://www.w3.org/2000/svg"
+          ET.register_namespace("", ns)
+          ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
+          template = Path("assets/activity.svg").read_text()
+          for theme in ("light", "dark"):
+              window = ET.fromstring(template)
+              snake = ET.parse(f"dist/raw-{theme}.svg").getroot()
+              snake.set("x", "50")
+              snake.set("y", "108")
+              snake.set("width", "700")
+              snake.set("height", "146")
+              snake.set("preserveAspectRatio", "xMidYMid meet")
+              ET.SubElement(snake, f"{{{ns}}}title").text = (
+                  "Shreshtha280407's GitHub contribution snake"
+              )
+              slot = window.find(f".//{{{ns}}}g[@id='snake-slot']")
+              slot.clear()
+              slot.set("id", "snake-slot")
+              slot.append(snake)
+              if theme == "dark":
+                  window.find(f".//{{{ns}}}rect[@id='snake-panel']").set(
+                      "fill", "#1B1740"
+                  )
+              # Keep the actual contribution cells visible and static.
+              ET.SubElement(window, f"{{{ns}}}style").text = (
+                  "@media(prefers-reduced-motion:reduce){"
+                  "*{animation:none!important;transition:none!important}"
+                  ".s{display:none!important}}"
+              )
+              suffix = "-dark" if theme == "dark" else ""
+              output = Path(f"dist/github-contribution-grid-snake{suffix}.svg")
+              ET.ElementTree(window).write(output, encoding="unicode")
+              Path(f"dist/raw-{theme}.svg").unlink()
+          shutil.copyfile("assets/OFL.txt", "dist/OFL.txt")
+
+      - name: Publish SVGs to the output branch
         uses: crazy-max/ghaction-github-pages@v5
         with:
+          target_branch: output
           build_dir: dist
-          branch: output
+          keep_history: true
+          commit_message: "Update contribution snake"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

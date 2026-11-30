@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="306" viewBox="0 0 800 306" role="img" aria-labelledby="t d">
+<title id="t">Live GitHub contribution activity</title><desc id="d">Daily contribution snake for Shreshtha280407, generated from real GitHub contributions. Animation stops when reduced motion is requested.</desc>
+<!-- Embedded glyph subsets: Silkscreen and Space Mono, SIL OFL 1.1. See OFL.txt. -->
+<style>
+@font-face{font-family:'Silkscreen';font-weight:400;src:url(data:font/woff2;base64,d09GMgABAAAAAAM8AA4AAAAACIgAAALqAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwgBmAAfBEICocohUQBNgIkA1ALKgAEIAWDIAcgG4cGERWcQ8i+SuBl6HxWzMENTcZdYzIhwk3MDkFUxPyYisd9pj6Cr7XPfjN7tHvHv6IIFYIiVASs4qJEyiOoKIWWeODf/9sTjjKvE0W8BbsQIP992Ks4yKFrrgSGHThrqtSr+CrVEaXwdAsA8Bg+z0ms+P/vnTamTdC2WBTiu6f7d2u+39qWRnN6YgH1vQjDwLKwRCOhVMtZBF9hwJHLUfrdjybQDUhC6BcCteFGiqXL71edKigFYLer9DpqI91ON6y5XhK7zPBbCA5Pv3H99ei109WqvbTLH1kExNf0HKNlJGS0ZIGWyhEM0y9rN9oUu+130FEnnHbJ1VKQtHs9jzvlnCvfonwqb8v98rJCaUlxkYBHhShFH2iByZhADCPmAypAkmUhRv8kyeJ6JSNEd9VZZaQnV1V/qr0Vhbs/aNXqfAIUm9xEo0l11Ip63bT15AnbQiHV9HDUzOTAcG5SI6LBaa3p4ZloKj8sMdeRsJ2nNoRcSY1Uzk2V4qasZtOmJicquBpNmLaHtGUurhX2vMM0GCFkjUCw2sNZ1XCfBkroqG2hVqrt4bmezKJpDdRKNkaPm1/BjLyhkP6sm2cT0oGJzc6+ry+BOSVCJLUAJNqInUU3zwrKcwbkaZ5lmgqxcE9BrOQ9pd9aOLbmt6EfYyPJLZQ0KRusnFjVyvrdq1KtM4R7lLQbOlgAl8RMckZnb8IxQS7GavnyZXCadQbAc+jGDRqBQFh8x/0du/sWfevsyx+JJ3n3wYeZH5Rb6ZugXQLBn8kfJyY3sR4FbSXSaKs6exKXn2TVZAYBSmzfjq/Mf4+goKUiBwLutVufFVUX7no6Q8vdmfR646yM91G36///sF5zYvjMshNXMO4XjAwMDBWcOCk4Cq085BJiFuxcSxLkF0wCn1uuV9DAfd/2xvr6mPB5AHuQZfQxy2KaUMv0vT5PcXvTxmscCAs0cI3OywN0JxvHebKwrel7Qi9Qux/Vt12uskBhBgAA) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;src:url(data:font/woff2;base64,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) format('woff2')}
+
+
+
+
+
+.px{font-family:'Silkscreen','Courier New',monospace}
+.mo{font-family:'Space Mono','Courier New',monospace}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-340px)}}
+.cur{animation:blink 1.1s steps(1) infinite}
+.eq{transform-box:fill-box;transform-origin:bottom;animation:eq .8s ease-in-out infinite alternate}
+.mq{animation:mq 9s linear infinite}
+
+@keyframes pulse{50%{opacity:.3}}
+.live{animation:pulse 2s ease-in-out infinite}
+.still{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.motion{display:none}.still{display:inline}}
+</style>
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.5" fill="#FF9ACB"/></pattern></defs>
+<rect width="800" height="306" rx="20" fill="#FFD6EC"/><rect width="800" height="306" rx="20" fill="url(#dots)"/>
+<rect x="22" y="22" width="768" height="272" rx="10" fill="#1B1740"/><rect x="16" y="16" width="768" height="272" rx="10" fill="#fff" stroke="#1B1740" stroke-width="2"/><path d="M16 54V26a10 10 0 0 1 10-10H774a10 10 0 0 1 10 10V54Z" fill="#FF4FA3" stroke="#1B1740" stroke-width="2"/><text x="30" y="41" class="px" font-size="14" fill="#1B1740">live_activity.exe</text><rect x="710" y="26" width="18" height="18" fill="#fff" stroke="#1B1740" stroke-width="2"/><rect x="734" y="26" width="18" height="18" fill="#fff" stroke="#1B1740" stroke-width="2"/><rect x="758" y="26" width="18" height="18" fill="#FFE08A" stroke="#1B1740" stroke-width="2"/><circle class="live" cx="48" cy="82" r="4" fill="#5B4BDB"/>
+<text x="60" y="87" class="px" font-size="12" fill="#C21A74">contribution snake</text>
+<text x="748" y="87" text-anchor="end" class="mo" font-size="11" fill="#1B1740">refresh / daily</text>
+<rect id="snake-panel" x="40" y="106" width="720" height="150" rx="6" fill="#FFF1F8" stroke="#1B1740" stroke-width="2"/>
+<g id="snake-slot"><text x="400" y="187" text-anchor="middle" class="mo" font-size="12" fill="#1B1740">Contribution snake initializes after the first workflow run.</text></g>
+<text x="40" y="276" class="mo" font-size="11" fill="#1B1740">Shreshtha280407 / GitHub contribution history</text>
+</svg>
